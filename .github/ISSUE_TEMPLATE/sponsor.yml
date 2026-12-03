@@ -1,0 +1,22 @@
+name: Ask about sponsoring
+description: Ask about a one-week sponsor slot on ShipAgent.
+title: "Sponsor: "
+labels: [sponsor]
+body:
+  - type: input
+    id: product
+    attributes:
+      label: Product name and link
+    validations:
+      required: true
+  - type: input
+    id: pitch
+    attributes:
+      label: Your pitch (about 40 characters)
+  - type: input
+    id: week
+    attributes:
+      label: Preferred week
+  - type: markdown
+    attributes:
+      value: "This issue is public. We reply here; please do not post payment details, passwords or private contact details."

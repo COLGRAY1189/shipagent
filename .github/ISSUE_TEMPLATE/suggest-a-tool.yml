@@ -1,0 +1,18 @@
+name: Suggest a tool
+description: Tell us about an AI agent skill, MCP server or plugin that helps build Android apps.
+title: "Suggest: "
+labels: [suggestion]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: GitHub link
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What does it do for an Android developer?
+    validations:
+      required: true
