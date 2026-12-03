@@ -1,0 +1,53 @@
+name: Daily traffic report
+
+# Every morning at 07:00 South Africa time: read yesterday's visitors from Cloudflare Web Analytics,
+# save them to data/traffic.json, and post the report on the "Daily traffic report" issue (GitHub emails it).
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Build the report
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+        run: |
+          set +e
+          python scripts/traffic_report.py > report.md
+          code=$?
+          if [ $code -eq 2 ]; then echo "SKIP=1" >> "$GITHUB_ENV"; exit 0; fi
+          exit $code
+      - name: Post it on the issue
+        if: env.SKIP != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          num=$(gh issue list --label traffic --state open --json number --jq '.[0].number')
+          if [ -z "$num" ]; then
+            num=$(gh issue create --title "Daily traffic report" --label traffic \
+              --body "One comment per day with yesterday's visitors. Watch this issue to get each report by email." | grep -o '[0-9]*$')
+          fi
+          gh issue comment "$num" --body-file report.md
+      - name: Save the history
+        if: env.SKIP != '1'
+        run: |
+          if ! git diff --quiet data/traffic.json 2>/dev/null || [ -n "$(git status --porcelain data/traffic.json)" ]; then
+            git config user.name "shipagent-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/traffic.json
+            git commit -m "Traffic for $(date -u -d yesterday +%F)"
+            git pull --rebase && git push
+          fi
