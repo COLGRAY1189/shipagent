@@ -41,8 +41,9 @@ wording) and listed in `data/curation.json`. 162 listed at launch.
 - Daily traffic report: .github/workflows/traffic.yml, 05:00 UTC, comments on the 'Daily traffic report' issue.
   Waiting on: Cloudflare Web Analytics site for colgray1189.github.io, CF_API_TOKEN secret (template 'Read analytics &
   logs', read-only), CF_ACCOUNT_ID secret (0667657dfd3c4319f99d9545adff4236; setting it from here was blocked), then
-  cf_beacon_token and cf_site_tag in data/site.json. GraphQL field names in traffic_report.py are unverified until the
-  first real run.
+  cf_beacon_token and cf_site_tag in data/site.json. Verified 2026-12-03: 3 test visits (Chrome, from ZA) came back in a report for that day with correct pages and country;
+  dataset rumPageloadEventsAdaptiveGroups, fields requestPath / refererHost / countryName, filter siteTag. Owner watches the repo
+  and each report @mentions colgray1189 so GitHub emails it.
 
 ## Open
 - Newsletter: needs a free email-list account in the owner's name (Kit free plan, or Buttondown free up to 100

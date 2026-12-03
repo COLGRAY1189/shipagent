@@ -76,7 +76,7 @@ def main() -> int:
 
     week = [history.get((day - dt.timedelta(days=i)).isoformat(), {}).get("visits", 0) for i in range(6, -1, -1)]
     prev = history.get((day - dt.timedelta(days=1)).isoformat(), {}).get("visits")
-    change = "" if prev is None else f" ({'+' if visits >= prev else ''}{visits - prev} on the day before)"
+    change = "" if prev is None else f" ({'+' if visits >= prev else ''}{visits - prev} compared with the day before)"
     print(f"""## Traffic for {day.strftime('%A %d %B %Y')} (South Africa time)
 
 **{visits} visits, {views} page views**{change}
