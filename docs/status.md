@@ -34,6 +34,16 @@ wording) and listed in `data/curation.json`. 162 listed at launch.
 - Share image `assets/og.png` (1200x630) rendered from `design/og.html` with headless Chrome.
 - After publishing: Google Search Console verification needs the owner's Google sign-in; then submit sitemap.xml.
 
+## 2026-12-03: live
+- Live at https://colgray1189.github.io/shipagent/ (GitHub Pages, workflow build). Actions upgraded to checkout v7,
+  setup-python v7, configure-pages v6, upload-pages-artifact v5, deploy-pages v5 (Node 20 deprecation warning).
+- Daily AI manager: cloud routine trig_013A5Eo6bHQ8Rcx9XVfMopYK, 05:30 UTC, Sonnet 5.5, no connectors; log in docs/manager-log.md.
+- Daily traffic report: .github/workflows/traffic.yml, 05:00 UTC, comments on the 'Daily traffic report' issue.
+  Waiting on: Cloudflare Web Analytics site for colgray1189.github.io, CF_API_TOKEN secret (template 'Read analytics &
+  logs', read-only), CF_ACCOUNT_ID secret (0667657dfd3c4319f99d9545adff4236; setting it from here was blocked), then
+  cf_beacon_token and cf_site_tag in data/site.json. GraphQL field names in traffic_report.py are unverified until the
+  first real run.
+
 ## Open
 - Newsletter: needs a free email-list account in the owner's name (Kit free plan, or Buttondown free up to 100
   subscribers). RSS feed works now.
