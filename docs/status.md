@@ -50,4 +50,7 @@ wording) and listed in `data/curation.json`. 162 listed at launch.
   subscribers). RSS feed works now.
 - Payments for sponsors: Paystack (Stripe is not open to South African sign-ups). Sole proprietor = Starter Business,
   needs ID and a bank confirmation letter. Not needed until a sponsor asks.
-- Google Search Console: owner signs in to verify the site so Google indexes it faster.
+- Google Search Console: done 2026-12-03 under colgray1189@gmail.com. URL-prefix property https://colgray1189.github.io/shipagent/,
+  verified by HTML meta tag (data/site.json google_site_verification; keep it). sitemap.xml submitted ('submitted successfully',
+  first status 'Couldn't fetch' while pending; the file serves 200, 187 URLs, to a Googlebot user agent). Home page sent to the
+  priority crawl queue. Re-check the Sitemaps page in a few days.
