@@ -46,6 +46,8 @@ jobs:
           fi
       - name: Build site
         run: python scripts/build_site.py
+      - name: Check links
+        run: python scripts/check_links.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

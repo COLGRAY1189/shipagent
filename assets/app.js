@@ -1,27 +1,38 @@
-// Live filter: typing narrows every list on the page; shelves with no match fold away.
+// List pages: live filter and sort. Every page: show "today" when the list was refreshed today.
 (function () {
   var input = document.getElementById('q');
-  if (!input) return;
-  var tools = Array.prototype.slice.call(document.querySelectorAll('.tool'));
-  var shelves = Array.prototype.slice.call(document.querySelectorAll('.shelf'));
-  var empty = document.querySelector('.search-empty');
-  var mores = Array.prototype.slice.call(document.querySelectorAll('.more'));
-  function run() {
-    var words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    var shown = 0;
-    tools.forEach(function (li) {
-      var text = li.getAttribute('data-text');
-      var ok = words.every(function (w) { return text.indexOf(w) !== -1; });
-      li.hidden = !ok;
-      if (ok) shown++;
+  var list = document.querySelector('.rows');
+  var empty = document.querySelector('.empty[data-filter]');
+  if (input && list) {
+    var rows = Array.prototype.slice.call(list.children);
+    var run = function () {
+      var words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      rows.forEach(function (li) {
+        var text = li.getAttribute('data-text') || '';
+        var ok = words.every(function (w) { return text.indexOf(w) !== -1; });
+        li.hidden = !ok;
+        if (ok) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    };
+    input.addEventListener('input', run);
+    var q = new URLSearchParams(location.search).get('q');
+    if (q) { input.value = q; run(); }
+    document.querySelectorAll('.seg button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('.seg button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        var key = b.getAttribute('data-sort');
+        rows.sort(function (x, y) { return (+y.getAttribute('data-' + key)) - (+x.getAttribute('data-' + key)); });
+        rows.forEach(function (r) { list.appendChild(r); });
+      });
     });
-    shelves.forEach(function (s) {
-      s.hidden = words.length > 0 && !s.querySelector('.tool:not([hidden])');
-    });
-    mores.forEach(function (m) { m.hidden = words.length > 0; });
-    if (empty) empty.hidden = shown > 0;
   }
-  input.addEventListener('input', run);
-  var q = new URLSearchParams(location.search).get('q');
-  if (q) { input.value = q; run(); }
+  var d = document.querySelector('[data-updated]');
+  if (d) {
+    var iso = d.getAttribute('data-updated');
+    var now = new Date();
+    var today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    if (iso === today) d.textContent = 'today';
+  }
 })();
