@@ -1,5 +1,5 @@
 {
- "_about": "Public site settings. cf_beacon_token is the token from the Cloudflare Web Analytics JS snippet (public: it is in every page). cf_site_tag is the site tag shown in Web Analytics > Manage site; it is what the API filters on.",
- "cf_beacon_token": "",
- "cf_site_tag": ""
+ "_about": "Public site settings. cf_beacon_token is the token from the Cloudflare Web Analytics JS snippet (public: it is in every page). cf_site_tag is the id in the Web Analytics > Manage site address; the traffic report filters on it.",
+ "cf_beacon_token": "b23961f42e664b50a888123b2b141e5f",
+ "cf_site_tag": "01adb824151347f4851820bba387c601"
 }

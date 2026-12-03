@@ -161,8 +161,8 @@ def page(title: str, desc: str, path: str, band: str, body: str, depth: str, ld:
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     feature_js = f'<script src="{depth}feature.js" defer></script>' if feature else ""
     if BEACON:  # Cloudflare Web Analytics: no cookies, counts visits for the daily traffic report
-        feature_js += (f"<script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" "
-                       f"data-cf-beacon='{{\"token\": \"{e(BEACON)}\"}}'></script>")
+        feature_js += ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+                       f"data-cf-beacon='{{\"token\": \"{e(BEACON)}\"}}'></script><!-- End Cloudflare Web Analytics -->")
     return f"""<!doctype html>
 <html lang="en">
 <head>
