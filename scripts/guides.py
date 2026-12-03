@@ -75,6 +75,9 @@ GUIDES = [
         "faq": [
             ("Can Claude Code use the Android emulator?",
              "Yes, through an MCP server listed here or by running adb and emulator commands in its terminal."),
+            ("Do I need Android Studio to run the emulator for an agent?",
+             "No. The emulator is part of the Android SDK and starts from the command line with emulator -avd followed by "
+             "the name of a virtual device. Create the device once in Android Studio's Device Manager or with avdmanager."),
         ],
     },
     {
