@@ -48,6 +48,8 @@ jobs:
         run: python scripts/build_site.py
       - name: Check links
         run: python scripts/check_links.py
+      - name: Check SEO
+        run: python scripts/check_seo.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

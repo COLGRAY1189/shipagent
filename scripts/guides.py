@@ -13,8 +13,99 @@ def _re(pattern):
 
 GUIDES = [
     {
+        "slug": "claude-code-android-development",
+        "title": "Claude Code for Android development: the best tools",
+        "short": "The skills and MCP servers that help Claude Code build, test and ship Android apps.",
+        "match": _re(r"\bclaude\b"),
+        "intro": [
+            "Claude Code works in your project folder and terminal, so it can already edit Kotlin and Gradle files and "
+            "run Gradle tasks. The tools here fill the gaps: skills that teach it current Android and Compose practice, "
+            "and MCP servers that let it install your app on an emulator or phone and check the result.",
+        ],
+        "choose": [
+            "Start with one skill pack for Kotlin and Compose, so the code it writes follows current practice.",
+            "Add one device MCP server so it can run the app and see the screen.",
+            "Add release or Play Console tools only when you want it to help with publishing.",
+        ],
+        "faq": [
+            ("Can Claude Code build Android apps?",
+             "Yes. It edits the project files and runs Gradle from the terminal. With an Android MCP server it can also "
+             "install the build on an emulator and check what is on screen."),
+            ("How do I add an MCP server to Claude Code?",
+             "Each server's README gives the command or JSON to add it; Claude Code's own docs describe the claude mcp add command."),
+        ],
+    },
+    {
+        "slug": "adb-mcp-servers",
+        "title": "ADB MCP servers for Claude Code, Codex and Cursor",
+        "short": "MCP servers that give your AI agent adb: install builds, tap, screenshot and read logcat.",
+        "match": lambda t: t["category"] in ("device", "testing") and _re(r"\badb\b|android debug bridge")(t),
+        "intro": [
+            "adb (Android Debug Bridge) is how a computer talks to an Android phone or emulator. An adb MCP server "
+            "wraps it as tools an AI agent can call, so the agent can install your APK, start activities, send taps "
+            "and text, pull screenshots and read logcat without you copying output back and forth.",
+        ],
+        "choose": [
+            "Breadth: some expose a handful of adb commands, others hundreds of tools; more tools cost more context.",
+            "Safety: prefer servers that limit or confirm destructive commands such as uninstall or shell access.",
+            "Setup: all of them need adb from Android SDK platform-tools on your PATH and USB debugging on the device.",
+        ],
+        "faq": [
+            ("What is an adb MCP server?",
+             "A Model Context Protocol server that turns adb commands into tools an AI agent can call, such as install, tap, screenshot or logcat."),
+            ("Does an adb MCP server work with an emulator?",
+             "Yes. adb treats a running Android emulator like a connected device, so the same tools work on both."),
+        ],
+    },
+    {
+        "slug": "android-emulator-mcp",
+        "title": "Android emulator MCP servers for AI agents",
+        "short": "Let Claude Code, Codex or Cursor start, drive and check your app on the Android emulator.",
+        "match": _re(r"emulator"),
+        "intro": [
+            "An emulator MCP server lets an AI agent run your app on the Android emulator and look at it: start the "
+            "emulator, install the build, move through screens, take screenshots and read logs. It is the safest place "
+            "for an agent to test, because nothing touches your own phone.",
+        ],
+        "choose": [
+            "Control style: screenshots and taps, or the accessibility tree (fewer tokens, more reliable taps).",
+            "Extras: some add GPS mocking, network conditions or video recording.",
+            "Platforms: several also drive the iOS Simulator, useful for Kotlin Multiplatform or cross-platform apps.",
+        ],
+        "faq": [
+            ("Can Claude Code use the Android emulator?",
+             "Yes, through an MCP server listed here or by running adb and emulator commands in its terminal."),
+        ],
+    },
+    {
+        "slug": "android-studio-mcp-servers",
+        "title": "How to add MCP servers to Android Studio",
+        "short": "Connect MCP servers to Gemini in Android Studio, and which Android servers can work there.",
+        "match": lambda t: t["kind"] == "MCP server" and t["category"] in ("device", "testing", "build", "release", "docs", "money"),
+        "intro": [
+            "Android Studio's AI agent can use MCP servers. Open File (Android Studio on macOS) > Settings > Tools > AI > "
+            "MCP Servers, then add a server from the marketplace or click Add via JSON to edit mcp.json. Each server "
+            "entry needs an httpUrl: the full address of the server's streamable HTTP endpoint.",
+            "Android Studio does not connect to MCP servers over stdio, and it does not support MCP resources or prompt "
+            "templates. Most Android MCP servers below run locally over stdio for Claude Code, Codex or Cursor, so check "
+            "a server's README for an HTTP endpoint before adding it to Android Studio.",
+        ],
+        "choose": [
+            "Transport: Android Studio needs an HTTP endpoint; stdio-only servers will not connect.",
+            "Sign-in: some remote servers need a token in the headers field of mcp.json; never commit a real token.",
+            "Check the connection: Android Studio shows Successfully connected after you click OK, and /mcp in chat lists the tools.",
+        ],
+        "faq": [
+            ("Does Android Studio support MCP servers?",
+             "Yes. Add them under Settings > Tools > AI > MCP Servers, from the marketplace or through mcp.json, using each server's HTTP endpoint."),
+            ("Why won't my local MCP server connect to Android Studio?",
+             "Android Studio does not support the stdio transport, which most local MCP servers use. It needs a server with an HTTP endpoint."),
+        ],
+        "source": "https://developer.android.com/studio/gemini/add-mcp-server",
+    },
+    {
         "slug": "control-android-phone-with-ai-agent",
-        "title": "MCP servers that let an AI agent control an Android phone",
+        "title": "Android MCP servers to control a phone with AI",
         "short": "Let Claude Code, Codex or Cursor tap, swipe, read the screen and take screenshots on a phone or emulator.",
         "match": lambda t: t["category"] == "device" and t["kind"] == "MCP server",
         "intro": [
@@ -39,7 +130,7 @@ GUIDES = [
     },
     {
         "slug": "google-play-console-ai-agent",
-        "title": "AI agent tools for Google Play Console and app releases",
+        "title": "Google Play Console MCP servers and AI agent tools",
         "short": "Upload builds, manage tracks, write store listings and track ASO from your agent.",
         "match": lambda t: t["category"] == "release",
         "intro": [
@@ -62,7 +153,7 @@ GUIDES = [
     },
     {
         "slug": "jetpack-compose-agent-skills",
-        "title": "Agent skills for Jetpack Compose and Material 3",
+        "title": "Jetpack Compose skills for Claude Code and AI agents",
         "short": "Teach your agent current Compose patterns, performance rules and Material 3 design.",
         "match": lambda t: t["category"] in ("ui", "code", "testing") and _re(r"\bcompose\b|material")(t),
         "intro": [
@@ -104,7 +195,7 @@ GUIDES = [
     },
     {
         "slug": "admob-play-billing-ai-agent",
-        "title": "AI agent tools for AdMob, Play Billing and subscriptions",
+        "title": "AdMob and Play Billing tools for AI agents",
         "short": "Set up ad units, in-app purchases and subscriptions with your agent's help.",
         "match": lambda t: t["category"] == "money",
         "intro": [
@@ -122,7 +213,7 @@ GUIDES = [
     },
     {
         "slug": "gradle-mcp-servers",
-        "title": "Gradle and dependency tools for AI agents",
+        "title": "Gradle MCP servers and dependency tools for AI agents",
         "short": "Let your agent read your Gradle build, look up libraries and upgrade dependencies safely.",
         "match": lambda t: t["category"] in ("build", "docs"),
         "intro": [
@@ -140,7 +231,7 @@ GUIDES = [
     },
     {
         "slug": "kotlin-multiplatform-agent-skills",
-        "title": "Agent skills for Kotlin Multiplatform",
+        "title": "Kotlin Multiplatform skills for AI agents",
         "short": "Skills for shared Kotlin code, Compose Multiplatform and the Swift bridge.",
         "match": _re(r"\bkmp\b|multiplatform"),
         "intro": [
@@ -159,7 +250,7 @@ GUIDES = [
     },
     {
         "slug": "android-agent-skill-collections",
-        "title": "Android agent skill collections for Claude Code, Codex and Cursor",
+        "title": "Android agent skills for Claude Code, Codex and Cursor",
         "short": "Ready-made packs of Android skills: architecture, Kotlin, Compose, testing and more.",
         "match": lambda t: t["category"] == "code" and t["kind"] in ("Skill", "Plugin"),
         "intro": [

@@ -134,8 +134,28 @@ def footer(depth: str) -> str:
 <nav aria-label="Footer"><a href="{depth}browse/">All tools</a><a href="{depth}guides/">Guides</a><a href="{depth}about/">How tools get listed</a><a href="{depth}sponsor/">Sponsor</a><a href="{depth}feed.xml">RSS</a><a href="{depth}llms.txt">llms.txt</a><a href="{REPO}">GitHub</a></nav></div></footer>"""
 
 
+def fit_title(title: str) -> str:
+    """Keep titles inside the ~60 characters search results show: drop the brand first, then cut at a word."""
+    if len(title) > 60 and title.endswith(f" | {BRAND}"):
+        title = title[: -len(f" | {BRAND}")]
+    if len(title) > 60:
+        title = title[:59].rsplit(" ", 1)[0].rstrip(":,(-") + "…"
+    return title
+
+
+def fit_desc(desc: str) -> str:
+    """Descriptions of 70-160 characters: pad short ones with what the site is, cut long ones at a word."""
+    desc = " ".join(desc.split())
+    if len(desc) < 70:
+        desc = f"{desc.rstrip('.')}. Listed on {BRAND}, the directory of AI agent tools for Android development."
+    if len(desc) > 160:
+        desc = desc[:159].rsplit(" ", 1)[0].rstrip(".,;:(-") + "…"
+    return desc
+
+
 def page(title: str, desc: str, path: str, band: str, body: str, depth: str, ld: list | None = None,
          feature: bool = False, og_type: str = "website") -> str:
+    title, desc = fit_title(title), fit_desc(desc)
     canonical = BASE + path
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     feature_js = f'<script src="{depth}feature.js" defer></script>' if feature else ""
@@ -152,7 +172,12 @@ def page(title: str, desc: str, path: str, band: str, body: str, depth: str, ld:
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="{og_type}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{BASE}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{BRAND}: give your AI agent the right tools for Android">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{BASE}og.png">
 <meta name="theme-color" content="#0D1F1B">
 <link rel="alternate" type="application/rss+xml" title="{BRAND}: new tools" href="{depth}feed.xml">
 <link rel="icon" href="{depth}icon.svg" type="image/svg+xml">
@@ -320,9 +345,9 @@ def main() -> None:
     site_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": BASE,
                "potentialAction": {"@type": "SearchAction", "target": BASE + "browse/?q={search_term_string}",
                                    "query-input": "required name=search_term_string"}}
-    write("index.html", page(f"{BRAND}: AI agent tools for Android developers (MCP servers, skills, plugins)",
-                             f"{len(tools)} AI agent skills, MCP servers and plugins for Android development, sorted by job: phone control, "
-                             "Compose, testing, Play Console, Gradle, AdMob and billing. Reviewed by hand, updated daily.",
+    write("index.html", page(f"{BRAND}: Android MCP servers and agent skills",
+                             f"{len(tools)} Android MCP servers, agent skills and plugins for Claude Code, Codex and Cursor, "
+                             "sorted by job: phone control, Compose, testing and Play Console.",
                              "", band, body, "", [site_ld, item_list_ld(tools, "AI agent tools for Android developers"), faq_ld(HOME_FAQ)],
                              feature=True))
 
@@ -341,11 +366,15 @@ def main() -> None:
                          f"{e(name)} tools for AI agents", f"{e(job)} {len(lst)} open-source tools, most-starred first.")
         body = f'<div class="layout">{side(counts, "../../", slug, kinds)}<div>{list_block(lst, "../../", sponsor, "Filter " + name.lower() + " tools")}</div></div>'
         write(f"shelf/{slug}/index.html", page(
-            f"{name} tools for AI agents on Android | {BRAND}", f"{len(lst)} AI agent skills and MCP servers for Android: {job}",
+            f"{name} tools for Android AI agents | {BRAND}",
+            f"{len(lst)} Android MCP servers and agent skills. {job}",
             f"shelf/{slug}/", band, body, "../../",
             [item_list_ld(lst, f"{name} tools for Android AI agents"), breadcrumb_ld([("Home", ""), ("All tools", "browse/"), (name, f"shelf/{slug}/")])]))
 
-    # ---- Tool pages
+    # ---- Tool pages (repos with the same name get their owner in the title)
+    same_name: dict[str, int] = {}
+    for t in tools:
+        same_name[t["name"].lower()] = same_name.get(t["name"].lower(), 0) + 1
     for t in tools:
         s = SHELF[t["category"]]
         similar = [x for x in by_shelf[t["category"]] if x is not t][:6]
@@ -372,7 +401,9 @@ def main() -> None:
               "dateModified": t["updated"], "programmingLanguage": t.get("language") or None, "license": t.get("license") or None}
         ld = {k: v for k, v in ld.items() if v is not None}
         write(f"tool/{slug_of(t)}/index.html", page(
-            f"{t['name']}: {t['kind']} for Android ({s[1]}) | {BRAND}", t["description"][:155],
+            (f"{t['name']} by {owner(t)}: Android {t['kind']}" if same_name[t["name"].lower()] > 1
+             else f"{t['name']}: Android {t['kind']} for AI agents | {BRAND}"),
+            f"{t['name']} by {owner(t)}: {t['description']}",
             f"tool/{slug_of(t)}/", band, body, "../../",
             [ld, breadcrumb_ld([("Home", ""), (s[1], f"shelf/{s[0]}/"), (t["name"], f"tool/{slug_of(t)}/")])], og_type="article"))
 
@@ -391,6 +422,8 @@ def main() -> None:
         top = lst[0]
         intro = "".join(f"<p>{e(p)}</p>" for p in g["intro"])
         choose = "<ul>" + "".join(f"<li>{e(c)}</li>" for c in g["choose"]) + "</ul>"
+        if g.get("source"):
+            intro += f'<p>Source: <a href="{e(g["source"])}" rel="noopener">Android Developers documentation</a>.</p>'
         body = f"""<section class="sec prose"><h2>In short</h2>{intro}
 <p>The most-starred tool here is <a href="../../tool/{slug_of(top)}/">{e(top['name'])}</a> by {e(owner(top))}, with {top['stars']:,} GitHub stars.</p>
 <h2>How to choose</h2>{choose}</section>
@@ -398,7 +431,9 @@ def main() -> None:
 <section class="sec"><h2 style="font-size:22px;letter-spacing:-.02em;margin-bottom:14px">Questions</h2>{faq_html(g['faq'])}</section>"""
         art = {"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["short"],
                "dateModified": today.isoformat(), "publisher": {"@type": "Organization", "name": BRAND}}
-        write(f"guides/{g['slug']}/index.html", page(f"{g['title']} ({today.year}) | {BRAND}", g["short"],
+        dated = f"{g['title']} ({today.year})"
+        write(f"guides/{g['slug']}/index.html", page(dated if len(dated) <= 60 else g["title"],
+                                                     f"{g['short']} {len(lst)} tools compared, updated {nice_date(today.isoformat())}.",
                                                      f"guides/{g['slug']}/", band, body, "../../",
                                                      [art, item_list_ld(lst, g["title"]), faq_ld(g["faq"])], og_type="article"))
 
@@ -410,7 +445,7 @@ def main() -> None:
         body = (f'<section class="sec"><p class="empty">No new tools yet this week. The list is checked every morning; '
                 f'<a href="{SUGGEST}" style="color:var(--accent-ink);text-decoration:underline">suggest one</a> if you know a good one.</p></section>')
     write("new/index.html", page(f"New AI agent tools for Android this week | {BRAND}",
-                                 "Android AI agent skills and MCP servers added in the last seven days.", "new/", band, body, "../"))
+                                 "Android MCP servers, agent skills and plugins added to ShipAgent in the last seven days, newest first.", "new/", band, body, "../"))
 
     # ---- Sponsor
     band = band_head("../", "sponsor", crumbs("../", [("Sponsor", "")]), f"Sponsor {BRAND}",
@@ -424,7 +459,7 @@ def main() -> None:
 <section class="sec prose"><h2>Who reads {BRAND}</h2><p>Android developers who use AI coding agents such as Claude Code, Codex, Cursor and Gemini, looking for the next tool to add.
 They arrive from search engines and AI chatbots answering questions like "how do I let Claude control my Android emulator".</p>
 <p style="color:var(--muted);font-size:14px">{BRAND} is curated with AI assistance and checked by hand. We only take sponsors whose product is useful to Android developers.</p></section>"""
-    write("sponsor/index.html", page(f"Sponsor {BRAND}", "Reach Android developers who use AI coding agents.", "sponsor/", band, body, "../"))
+    write("sponsor/index.html", page(f"Sponsor {BRAND}", "Sponsor ShipAgent: put your tool in front of Android developers who use AI coding agents such as Claude Code, Codex and Cursor.", "sponsor/", band, body, "../"))
 
     # ---- About
     band = band_head("../", "", crumbs("../", [("How tools get listed", "")]), "How tools get listed",
@@ -436,7 +471,7 @@ They arrive from search engines and AI chatbots answering questions like "how do
 <p>Then a person reads the list. End-user apps, reverse-engineering kits and anything off-topic come off.
 Tools are sorted by GitHub stars inside each job, and sponsors never change that order.</p>
 <p>Know a tool that belongs here? <a href="{SUGGEST}">Suggest it</a>.</p></section>"""
-    write("about/index.html", page(f"How tools get listed | {BRAND}", "How ShipAgent finds and checks Android AI agent tools.", "about/", band, body, "../"))
+    write("about/index.html", page(f"How tools get listed | {BRAND}", "How ShipAgent finds Android AI agent tools on GitHub every morning, and how each listing is reviewed by hand before it goes live.", "about/", band, body, "../"))
 
     # ---- 404 (GitHub Pages serves it for any missing path, so links are absolute)
     band = f"""{header(BASE, '')}<div class="wrap page-head"><h1>That page is not here</h1><p class="sub">It may have moved. Search the tools or start from the home page.</p>
