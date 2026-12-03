@@ -24,7 +24,9 @@ REPO = "https://github.com/colgray1189/shipagent"
 SUGGEST = f"{REPO}/issues/new?template=suggest-a-tool.yml"
 SPONSOR_FORM = f"{REPO}/issues/new?template=sponsor.yml"
 BRAND = "ShipAgent"
-BEACON = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8")).get("cf_beacon_token", "")
+SITE_CFG = json.loads((ROOT / "data" / "site.json").read_text(encoding="utf-8"))
+BEACON = SITE_CFG.get("cf_beacon_token", "")
+GOOGLE_VERIFY = SITE_CFG.get("google_site_verification", "")
 e = html.escape
 
 SHELVES = [
@@ -158,6 +160,7 @@ def page(title: str, desc: str, path: str, band: str, body: str, depth: str, ld:
          feature: bool = False, og_type: str = "website") -> str:
     title, desc = fit_title(title), fit_desc(desc)
     canonical = BASE + path
+    verify = f'\n<meta name="google-site-verification" content="{e(GOOGLE_VERIFY)}">' if GOOGLE_VERIFY else ""
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     feature_js = f'<script src="{depth}feature.js" defer></script>' if feature else ""
     if BEACON:  # Cloudflare Web Analytics: no cookies, counts visits for the daily traffic report
@@ -182,7 +185,7 @@ def page(title: str, desc: str, path: str, band: str, body: str, depth: str, ld:
 <meta property="og:image:alt" content="{BRAND}: give your AI agent the right tools for Android">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{BASE}og.png">
-<meta name="theme-color" content="#0D1F1B">
+<meta name="theme-color" content="#0D1F1B">{verify}
 <link rel="alternate" type="application/rss+xml" title="{BRAND}: new tools" href="{depth}feed.xml">
 <link rel="icon" href="{depth}icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
