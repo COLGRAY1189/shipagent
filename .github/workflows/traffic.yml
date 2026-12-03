@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "0 5 * * *"
   workflow_dispatch:
+    inputs:
+      day:
+        description: "Day to report (YYYY-MM-DD, South Africa time). Empty = yesterday."
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -26,7 +31,7 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
         run: |
           set +e
-          python scripts/traffic_report.py > report.md
+          python scripts/traffic_report.py ${{ inputs.day }} > report.md
           code=$?
           if [ $code -eq 2 ]; then echo "SKIP=1" >> "$GITHUB_ENV"; exit 0; fi
           exit $code
