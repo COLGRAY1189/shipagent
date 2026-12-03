@@ -92,7 +92,7 @@ Last 7 days, visits per day: {', '.join(str(v) for v in week)} (total {sum(week)
 **Countries**
 {top(data['countries'], 'countryName', 'unknown')}
 
-Source: Cloudflare Web Analytics.""")
+Source: Cloudflare Web Analytics. For @colgray1189""")
     return 0
 
 
