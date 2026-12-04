@@ -152,6 +152,10 @@ GUIDES = [
              "best left to a person who reviews the release first."),
             ("What do these tools need to work?",
              "Most need a Google Cloud service account linked to your Play Console account, with permissions for the app."),
+            ("Why can't I publish to production on a new Play Console account?",
+             "Personal developer accounts created after 13 November 2023 must first run a closed test with at least 12 "
+             "testers opted in for the previous 14 days, then apply for production access. Google's Play Console Help "
+             "describes the rule. No tool here can skip it."),
         ],
     },
     {
