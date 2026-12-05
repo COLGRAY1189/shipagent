@@ -33,6 +33,9 @@ GUIDES = [
              "install the build on an emulator and check what is on screen."),
             ("How do I add an MCP server to Claude Code?",
              "Each server's README gives the command or JSON to add it; Claude Code's own docs describe the claude mcp add command."),
+            ("Can I use Claude Code inside Android Studio?",
+             "Yes. Android Studio is one of the JetBrains IDEs the Claude Code plugin supports. Install the Claude Code "
+             "CLI first, then the plugin from the JetBrains Marketplace; it shows diffs and shares your selection with Claude Code."),
         ],
     },
     {

@@ -8,3 +8,7 @@
 ## 2026-12-04 (Friday)
 - Reviewed new listings: none new since launch review; nothing excluded or fixed.
 - Improvement: added an FAQ to the Google Play Console guide: new personal accounts need a closed test (12 testers, 14 days) before production (source: Play Console Help).
+
+## 2026-12-05 (Saturday)
+- Excluded: syntrociety/maestrodmx-lightstage-viewer (stage lighting controller, not Android development).
+- Improvement: added an FAQ to the Claude Code guide: Claude Code works in Android Studio through the JetBrains plugin (source: Claude Code docs, JetBrains IDEs page).
