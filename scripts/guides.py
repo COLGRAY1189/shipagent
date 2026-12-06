@@ -237,6 +237,9 @@ GUIDES = [
         "faq": [
             ("Why give an agent a Gradle MCP server?",
              "So it reads the real dependency graph and library APIs instead of guessing versions from memory."),
+            ("Where are my dependency versions kept?",
+             "Most current Android projects keep them in a Gradle version catalog, the file gradle/libs.versions.toml, "
+             "which Android Studio's new project template creates. Point your agent at that file when you ask it to upgrade a library."),
         ],
     },
     {

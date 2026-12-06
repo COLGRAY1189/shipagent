@@ -12,3 +12,7 @@
 ## 2026-12-05 (Saturday)
 - Excluded: syntrociety/maestrodmx-lightstage-viewer (stage lighting controller, not Android development).
 - Improvement: added an FAQ to the Claude Code guide: Claude Code works in Android Studio through the JetBrains plugin (source: Claude Code docs, JetBrains IDEs page).
+
+## 2026-12-06 (Sunday)
+- Reviewed new listings: none first seen in the last 2 days; nothing excluded or fixed.
+- Improvement: added an FAQ to the Gradle guide: dependency versions live in the version catalog gradle/libs.versions.toml (source: Android developer docs, Gradle docs).
