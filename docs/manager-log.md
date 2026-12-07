@@ -16,3 +16,8 @@
 ## 2026-12-06 (Sunday)
 - Reviewed new listings: none first seen in the last 2 days; nothing excluded or fixed.
 - Improvement: added an FAQ to the Gradle guide: dependency versions live in the version catalog gradle/libs.versions.toml (source: Android developer docs, Gradle docs).
+
+## 2026-12-07 (Monday)
+- Reviewed new listings: AndrewKochulab/sim-mirror kept (drives Android emulators and phones for agents); nothing excluded or fixed.
+- Improvement: added an FAQ to the AdMob and Play Billing guide: do not click your own live ads; use test ad units or a test device (source: AdMob policy on invalid activity).
+- Weekly summary: 161 tools, 12 guides, changes this week: version catalog FAQ (Gradle), Claude Code in Android Studio FAQ, Play Console FAQ, AdMob test ads FAQ, one exclusion.

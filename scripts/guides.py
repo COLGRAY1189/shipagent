@@ -219,6 +219,9 @@ GUIDES = [
         "faq": [
             ("Can an AI agent set up Google Play Billing?",
              "Billing skills give the agent step-by-step integration guidance; test every purchase flow with Play's test accounts before release."),
+            ("Can I click my own ads while testing AdMob?",
+             "No. Clicking your own live ads counts as invalid activity and can get your AdMob account limited. "
+             "Use Google's sample test ad units or register your phone as a test device, and tell your agent to do the same."),
         ],
     },
     {
