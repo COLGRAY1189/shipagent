@@ -201,6 +201,9 @@ GUIDES = [
         "faq": [
             ("Can an AI agent write and run Android UI tests?",
              "Yes. With a testing MCP server or skill, the agent can write a flow, run it on an emulator and read the result."),
+            ("Which Gradle command runs Android tests?",
+             "./gradlew test runs local unit tests on your computer. ./gradlew connectedAndroidTest runs instrumented "
+             "tests on a connected device or emulator (source: Android developer docs, Build and run tests)."),
         ],
     },
     {

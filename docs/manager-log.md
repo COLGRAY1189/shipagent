@@ -21,3 +21,7 @@
 - Reviewed new listings: AndrewKochulab/sim-mirror kept (drives Android emulators and phones for agents); nothing excluded or fixed.
 - Improvement: added an FAQ to the AdMob and Play Billing guide: do not click your own live ads; use test ad units or a test device (source: AdMob policy on invalid activity).
 - Weekly summary: 161 tools, 12 guides, changes this week: version catalog FAQ (Gradle), Claude Code in Android Studio FAQ, Play Console FAQ, AdMob test ads FAQ, one exclusion.
+
+## 2026-12-08 (Tuesday)
+- Excluded: KettuAI/android (end-user companion app), ypollak2/mcp-handbook (general MCP handbook, not Android). Kept gitemre/device-hub-pro and AndrewKochulab/sim-mirror.
+- Improvement: added an FAQ to the Android testing guide: ./gradlew test runs local unit tests, connectedAndroidTest runs instrumented tests on a device or emulator (source: Android developer docs).
