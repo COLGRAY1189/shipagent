@@ -265,6 +265,9 @@ GUIDES = [
         "faq": [
             ("Do Android agent skills work for Kotlin Multiplatform?",
              "Partly. Shared Kotlin advice carries over; the skills here add KMP structure and iOS interop."),
+            ("Can my agent build the iOS app on Windows or Linux?",
+             "No. Building and running the iOS side of a Kotlin Multiplatform app needs a Mac with Xcode. "
+             "Your agent can still write and test the shared Kotlin code and the Android app on any system."),
         ],
     },
     {

@@ -25,3 +25,7 @@
 ## 2026-12-08 (Tuesday)
 - Excluded: KettuAI/android (end-user companion app), ypollak2/mcp-handbook (general MCP handbook, not Android). Kept gitemre/device-hub-pro and AndrewKochulab/sim-mirror.
 - Improvement: added an FAQ to the Android testing guide: ./gradlew test runs local unit tests, connectedAndroidTest runs instrumented tests on a device or emulator (source: Android developer docs).
+
+## 2026-12-09 (Wednesday)
+- Reviewed new listings: gitemre/device-hub-pro kept (device mirror with an MCP server for agents); nothing excluded or fixed.
+- Improvement: added an FAQ to the Kotlin Multiplatform guide: building the iOS side needs a Mac with Xcode; shared Kotlin and Android work on any system (source: Kotlin Multiplatform docs).
