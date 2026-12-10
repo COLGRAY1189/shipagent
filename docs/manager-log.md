@@ -29,3 +29,7 @@
 ## 2026-12-09 (Wednesday)
 - Reviewed new listings: gitemre/device-hub-pro kept (device mirror with an MCP server for agents); nothing excluded or fixed.
 - Improvement: added an FAQ to the Kotlin Multiplatform guide: building the iOS side needs a Mac with Xcode; shared Kotlin and Android work on any system (source: Kotlin Multiplatform docs).
+
+## 2026-12-10 (Thursday)
+- Excluded: gatalifeltd/catscan (general web and game text checker, not Android development). Kept axwith/agent-galaxy (agent control of a phone over adb).
+- Improvement: added an FAQ to the phone-control guide: how to turn on USB debugging via Developer options (source: Android developer docs, Configure on-device developer options).

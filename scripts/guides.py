@@ -132,6 +132,9 @@ GUIDES = [
              "such as taking a screenshot, tapping a point or reading logcat."),
             ("Do I need a rooted phone?",
              "The servers listed here are used over adb with USB debugging switched on; check each tool's README for its own requirements."),
+            ("How do I turn on USB debugging?",
+             "Open Settings > About phone and tap Build number seven times to unlock Developer options. Then open "
+             "Settings > System > Developer options and switch on USB debugging. Steps vary a little by phone brand."),
         ],
     },
     {
