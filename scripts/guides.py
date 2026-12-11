@@ -184,6 +184,9 @@ GUIDES = [
              "A folder with instructions and optional scripts that an AI agent loads when a task needs it, such as writing or reviewing Compose code."),
             ("Does Google publish Android skills?",
              "Yes. Google's Android developer site has its own catalogue of Android skills; the community skills here add more topics."),
+            ("Where do I put a skill so Claude Code finds it?",
+             "In your project, put the skill folder under .claude/skills/, for example .claude/skills/compose/SKILL.md. "
+             "Skills in ~/.claude/skills/ are available in all your projects. Other agents use their own folders, so check each README."),
         ],
     },
     {

@@ -33,3 +33,7 @@
 ## 2026-12-10 (Thursday)
 - Excluded: gatalifeltd/catscan (general web and game text checker, not Android development). Kept axwith/agent-galaxy (agent control of a phone over adb).
 - Improvement: added an FAQ to the phone-control guide: how to turn on USB debugging via Developer options (source: Android developer docs, Configure on-device developer options).
+
+## 2026-12-11 (Friday)
+- Excluded: Yhoanes/qwen-android (a coding IDE app that runs on a phone, not a tool for building Android apps). Kept axwith/agent-galaxy.
+- Improvement: added an FAQ to the Jetpack Compose skills guide: project skills go in .claude/skills/, personal ones in ~/.claude/skills/ (source: Claude Code skills docs).
