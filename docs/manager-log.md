@@ -37,3 +37,7 @@
 ## 2026-12-11 (Friday)
 - Excluded: Yhoanes/qwen-android (a coding IDE app that runs on a phone, not a tool for building Android apps). Kept axwith/agent-galaxy.
 - Improvement: added an FAQ to the Jetpack Compose skills guide: project skills go in .claude/skills/, personal ones in ~/.claude/skills/ (source: Claude Code skills docs).
+
+## 2026-12-12 (Saturday)
+- Excluded: WithAutonomi/ant-sdk (client library for a storage network, not Android development), Yhoanes/openclaw-android (end-user AI gateway app). Kept droidrun/mobilerun, acgfbr/realcloud-android, apkrunner-com/claude-plugin.
+- Improvement: added an FAQ to the ADB MCP guide: run adb devices to check the device is visible; unauthorized means accept the USB debugging prompt (source: Android developer docs, adb).

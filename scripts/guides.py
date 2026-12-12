@@ -58,6 +58,9 @@ GUIDES = [
              "A Model Context Protocol server that turns adb commands into tools an AI agent can call, such as install, tap, screenshot or logcat."),
             ("Does an adb MCP server work with an emulator?",
              "Yes. adb treats a running Android emulator like a connected device, so the same tools work on both."),
+            ("How do I check that adb can see my device before using an MCP server?",
+             "Run adb devices in a terminal. A connected phone or running emulator shows up in the list with the state "
+             "device; if it says unauthorized, accept the USB debugging prompt on the phone. adb comes with the Android SDK Platform-Tools."),
         ],
     },
     {
