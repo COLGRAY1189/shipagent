@@ -41,3 +41,7 @@
 ## 2026-12-12 (Saturday)
 - Excluded: WithAutonomi/ant-sdk (client library for a storage network, not Android development), Yhoanes/openclaw-android (end-user AI gateway app). Kept droidrun/mobilerun, acgfbr/realcloud-android, apkrunner-com/claude-plugin.
 - Improvement: added an FAQ to the ADB MCP guide: run adb devices to check the device is visible; unauthorized means accept the USB debugging prompt (source: Android developer docs, adb).
+
+## 2026-12-13 (Sunday)
+- Excluded: arnaudambro/i18n-keyless (general translation library, not Android specific), jeiel85/caduceus-android (end-user chat client). Kept ldakhoa/tether (mirrors and controls Android devices for agents).
+- Improvement: added an FAQ to the emulator guide: emulator -list-avds shows the virtual devices; -no-window runs without a window (source: Android developer docs, Start the emulator from the command line).

@@ -84,6 +84,9 @@ GUIDES = [
             ("Do I need Android Studio to run the emulator for an agent?",
              "No. The emulator is part of the Android SDK and starts from the command line with emulator -avd followed by "
              "the name of a virtual device. Create the device once in Android Studio's Device Manager or with avdmanager."),
+            ("How do I see which virtual devices I can start?",
+             "Run emulator -list-avds. It prints the name of each virtual device, and you pass one of those names to emulator -avd. "
+             "Add -no-window to run it without a window, for example on a build machine (source: Android developer docs, Start the emulator from the command line)."),
         ],
     },
     {
