@@ -112,6 +112,9 @@ GUIDES = [
              "Yes. Add them under Settings > Tools > AI > MCP Servers, from the marketplace or through mcp.json, using each server's HTTP endpoint."),
             ("Why won't my local MCP server connect to Android Studio?",
              "Android Studio does not support the stdio transport, which most local MCP servers use. It needs a server with an HTTP endpoint."),
+            ("Is it safe to add any MCP server to Android Studio?",
+             "Only add servers you trust. An MCP server can run code with the permissions of your user account, so read the "
+             "README and check who made it first (source: Google's Gemini Code Assist docs on MCP servers)."),
         ],
         "source": "https://developer.android.com/studio/gemini/add-mcp-server",
     },

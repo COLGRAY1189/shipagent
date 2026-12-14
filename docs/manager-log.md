@@ -45,3 +45,8 @@
 ## 2026-12-13 (Sunday)
 - Excluded: arnaudambro/i18n-keyless (general translation library, not Android specific), jeiel85/caduceus-android (end-user chat client). Kept ldakhoa/tether (mirrors and controls Android devices for agents).
 - Improvement: added an FAQ to the emulator guide: emulator -list-avds shows the virtual devices; -no-window runs without a window (source: Android developer docs, Start the emulator from the command line).
+
+## 2026-12-14 (Monday)
+- Excluded: distinctperspective/neos-home-assistant-dashboard-kit (builds Home Assistant dashboards for Apple and other devices, not an Android development tool). Kept ldakhoa/tether and mrmike/slimemu (headless Android emulator with MCP for agents).
+- Improvement: added an FAQ to the Android Studio MCP guide: only add MCP servers you trust, since they can run code with your account's permissions (source: Google's Gemini Code Assist docs on MCP servers).
+- Weekly summary: 167 tools, 12 guides, changes this week: Android Studio trust FAQ, emulator FAQ, ADB check FAQ, Compose skills FAQ, phone-control FAQ, and several exclusions.
