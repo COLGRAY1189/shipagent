@@ -137,6 +137,13 @@ def footer(depth: str) -> str:
 <nav aria-label="Footer"><a href="{depth}browse/">All tools</a><a href="{depth}guides/">Guides</a><a href="{depth}about/">How tools get listed</a><a href="{depth}sponsor/">Sponsor</a><a href="{depth}feed.xml">RSS</a><a href="{depth}llms.txt">llms.txt</a><a href="{REPO}">GitHub</a></nav></div></footer>"""
 
 
+def ld_json(data: dict) -> str:
+    """JSON for a <script> block. Tool names and descriptions come from anyone's GitHub repo, so <, > and & are
+    written as \\u escapes: a description holding "</script>" can then never end the block and run its own code."""
+    return (json.dumps(data, ensure_ascii=False)
+            .replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e"))
+
+
 def fit_title(title: str) -> str:
     """Keep titles inside the ~60 characters search results show: drop the brand first, then cut at a word."""
     if len(title) > 60 and title.endswith(f" | {BRAND}"):
@@ -161,7 +168,7 @@ def page(title: str, desc: str, path: str, band: str, body: str, depth: str, ld:
     title, desc = fit_title(title), fit_desc(desc)
     canonical = BASE + path
     verify = f'\n<meta name="google-site-verification" content="{e(GOOGLE_VERIFY)}">' if GOOGLE_VERIFY else ""
-    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
+    lds = "".join(f'<script type="application/ld+json">{ld_json(x)}</script>' for x in (ld or []))
     feature_js = f'<script src="{depth}feature.js" defer></script>' if feature else ""
     if BEACON:  # Cloudflare Web Analytics: no cookies, counts visits for the daily traffic report
         feature_js += ("<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
@@ -305,7 +312,8 @@ def main() -> None:
     sponsor = None
     if sp_file.exists():
         sp = json.loads(sp_file.read_text(encoding="utf-8"))
-        if sp.get("start", "") <= today.isoformat() <= sp.get("end", ""):
+        # Only plain https links: a javascript: or data: link would run code when a visitor clicks Visit.
+        if sp.get("start", "") <= today.isoformat() <= sp.get("end", "") and str(sp.get("url", "")).startswith("https://"):
             sponsor = sp
     tools = [t for t in data["tools"] if t["category"] in SHELF and t["repo"].lower() not in excluded]
     tools.sort(key=lambda t: (-t["stars"], t["repo"].lower()))

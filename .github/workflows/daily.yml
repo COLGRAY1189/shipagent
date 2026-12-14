@@ -8,10 +8,8 @@ on:
   push:
     branches: [main]
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+# Nothing by default; each job gets only what it needs.
+permissions: {}
 
 concurrency:
   group: pages
@@ -21,6 +19,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: write   # save the updated tool list
+      pages: read       # configure-pages reads the Pages settings
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -56,6 +57,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      pages: write      # publish the site
+      id-token: write   # prove the deploy comes from this repo
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
