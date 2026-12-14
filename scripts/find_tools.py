@@ -142,7 +142,13 @@ def search(query: str, tok: str) -> list[dict]:
     return []
 
 
+# "No MCP" or "without an MCP server" says what a tool is not, so it must not make it an MCP server.
+NOT_MCP = re.compile(r"\b(no|without( an?)?|not an?|instead of( an?)?)\s+(mcp|model context protocol)( servers?)?\b", re.I)
+
+
 def classify(text: str, table: list[tuple]) -> str:
+    if table is KINDS:
+        text = NOT_MCP.sub(" ", text)
     for row in table:
         if re.search(row[-1], text, re.I):
             return row[0]

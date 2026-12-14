@@ -29,9 +29,12 @@ jobs:
         env:
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          DAY: ${{ inputs.day }}
         run: |
           set +e
-          python scripts/traffic_report.py ${{ inputs.day }} > report.md
+          # The day comes in as a plain value, never pasted into the command, and must look like 2026-12-01.
+          if [ -n "$DAY" ] && ! [[ "$DAY" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then echo "Day must be YYYY-MM-DD"; exit 1; fi
+          python scripts/traffic_report.py $DAY > report.md
           code=$?
           if [ $code -eq 2 ]; then echo "SKIP=1" >> "$GITHUB_ENV"; exit 0; fi
           exit $code

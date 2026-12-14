@@ -1174,7 +1174,7 @@
    "license": "MIT",
    "language": "Python",
    "topics": [],
-   "kind": "MCP server",
+   "kind": "Skill",
    "category": "device",
    "first_seen": "2026-12-03"
   },
@@ -3299,7 +3299,7 @@
     "claude-code",
     "claude-skills"
    ],
-   "kind": "MCP server",
+   "kind": "Skill",
    "category": "testing",
    "first_seen": "2026-12-03"
   },
