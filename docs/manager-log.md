@@ -50,3 +50,7 @@
 - Excluded: distinctperspective/neos-home-assistant-dashboard-kit (builds Home Assistant dashboards for Apple and other devices, not an Android development tool). Kept ldakhoa/tether and mrmike/slimemu (headless Android emulator with MCP for agents).
 - Improvement: added an FAQ to the Android Studio MCP guide: only add MCP servers you trust, since they can run code with your account's permissions (source: Google's Gemini Code Assist docs on MCP servers).
 - Weekly summary: 167 tools, 12 guides, changes this week: Android Studio trust FAQ, emulator FAQ, ADB check FAQ, Compose skills FAQ, phone-control FAQ, and several exclusions.
+
+## 2026-12-15 (Tuesday)
+- Excluded: takeshy/obsidian-llm-hub (Obsidian notes plugin, not Android development). Kept HyunSeob/droidpod, mrmike/slimemu, nicomoscoloni/admob-mcp, karimelsherbinii/store-upload.
+- Improvement: added an FAQ to the AdMob and Play Billing guide: license testers in Play Console can make test purchases without being charged (source: Android developer docs, Test your Google Play Billing Library integration).

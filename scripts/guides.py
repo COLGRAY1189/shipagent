@@ -240,6 +240,10 @@ GUIDES = [
             ("Can I click my own ads while testing AdMob?",
              "No. Clicking your own live ads counts as invalid activity and can get your AdMob account limited. "
              "Use Google's sample test ad units or register your phone as a test device, and tell your agent to do the same."),
+            ("How do I test Play Billing purchases without paying?",
+             "Add the tester's Google account under License testing in Play Console settings. Purchases made by "
+             "license testers are not charged. The app must be installed from a Play track, such as internal testing "
+             "(source: Android developer docs, Test your Google Play Billing Library integration)."),
         ],
     },
     {
