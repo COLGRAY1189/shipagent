@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "launch": "2026-12-03",
  "tools": [
   {
@@ -7,7 +7,7 @@
    "name": "docker-android",
    "url": "https://github.com/budtmo/docker-android",
    "description": "Android in docker solution with noVNC supported, video recording, mcp server and AI-agent",
-   "stars": 16324,
+   "stars": 16329,
    "updated": "2026-12-21",
    "license": "NOASSERTION",
    "language": "Python",
@@ -30,7 +30,7 @@
    "name": "mobile-mcp",
    "url": "https://github.com/mobile-next/mobile-mcp",
    "description": "Mobile MCP: let AI agents drive your iOS and Android apps. MCP server for simulators, emulators and real devices. Works with Claude Code, Codex, Cursor and any MCP client.",
-   "stars": 11491,
+   "stars": 11517,
    "updated": "2026-12-21",
    "license": "Apache-2.0",
    "language": "TypeScript",
@@ -53,8 +53,8 @@
    "name": "mobilerun",
    "url": "https://github.com/droidrun/mobilerun",
    "description": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and…",
-   "stars": 10432,
-   "updated": "2026-12-20",
+   "stars": 10451,
+   "updated": "2026-12-22",
    "license": "MIT",
    "language": "Python",
    "topics": [
@@ -76,8 +76,8 @@
    "name": "pinky",
    "url": "https://github.com/DIYgod/pinky",
    "description": "Let AI use your iPhone or Android phone, with you in the loop: any MCP agent from macOS, Windows or Linux, or Pinky itself, right on the phone.",
-   "stars": 3570,
-   "updated": "2026-12-21",
+   "stars": 3584,
+   "updated": "2026-12-22",
    "license": "Apache-2.0",
    "language": "Go",
    "topics": [
@@ -99,8 +99,8 @@
    "name": "argent",
    "url": "https://github.com/software-mansion/argent",
    "description": "AI agent toolkit for developing and testing iOS, Android, web, macOS, and TV apps. Drive UI, run E2E tests, and profile apps on simulators, emulators, and real devices—fast and token-efficient, via MCP or CLI.",
-   "stars": 3425,
-   "updated": "2026-12-21",
+   "stars": 3435,
+   "updated": "2026-12-22",
    "license": "Apache-2.0",
    "language": "TypeScript",
    "topics": [
@@ -123,7 +123,7 @@
    "url": "https://github.com/chrisbanes/skills",
    "description": "Skills for Kotlin, Jetpack Compose, and Android development",
    "stars": 1205,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "license": "Apache-2.0",
    "language": "Python",
    "topics": [
@@ -158,8 +158,8 @@
    "name": "android-remote-control-mcp",
    "url": "https://github.com/danielealbano/android-remote-control-mcp",
    "description": "An MCP Server for Android running on the phone, optmized for token usage, supports also files downloads, camera, a privacy mode (to anonymize/pseudononymize your PII) and support various tunnelling (included a free E2E H…",
-   "stars": 963,
-   "updated": "2026-12-20",
+   "stars": 968,
+   "updated": "2026-12-22",
    "license": "NOASSERTION",
    "language": "Kotlin",
    "topics": [
@@ -219,26 +219,12 @@
    "first_seen": "2026-12-03"
   },
   {
-   "repo": "minhalvp/android-mcp-server",
-   "name": "android-mcp-server",
-   "url": "https://github.com/minhalvp/android-mcp-server",
-   "description": "An MCP server that provides control over Android devices via adb",
-   "stars": 823,
-   "updated": "2026-12-04",
-   "license": "Apache-2.0",
-   "language": "Python",
-   "topics": [],
-   "kind": "MCP server",
-   "category": "device",
-   "first_seen": "2026-12-03"
-  },
-  {
    "repo": "HyunSeob/droidpod",
    "name": "droidpod",
    "url": "https://github.com/HyunSeob/droidpod",
    "description": "Give your AI agent a real phone. Turn a spare Android into a remote MCP server — one APK, no PC, no root.",
-   "stars": 683,
-   "updated": "2026-12-21",
+   "stars": 848,
+   "updated": "2026-12-22",
    "license": "MIT",
    "language": "Java",
    "topics": [
@@ -254,6 +240,20 @@
    "kind": "MCP server",
    "category": "device",
    "first_seen": "2026-12-14"
+  },
+  {
+   "repo": "minhalvp/android-mcp-server",
+   "name": "android-mcp-server",
+   "url": "https://github.com/minhalvp/android-mcp-server",
+   "description": "An MCP server that provides control over Android devices via adb",
+   "stars": 823,
+   "updated": "2026-12-04",
+   "license": "Apache-2.0",
+   "language": "Python",
+   "topics": [],
+   "kind": "MCP server",
+   "category": "device",
+   "first_seen": "2026-12-03"
   },
   {
    "repo": "aldefy/compose-skill",
@@ -283,7 +283,7 @@
    "name": "optics-framework",
    "url": "https://github.com/mozarkai/optics-framework",
    "description": "Open-source test automation for Android, iOS, web, smart TV (Android TV, Tizen, webOS) and Bluetooth (BLE) devices. Write tests as CSV/YAML, record them live, or let an AI agent build them over MCP. Self-healing locators…",
-   "stars": 605,
+   "stars": 604,
    "updated": "2026-12-21",
    "license": "Apache-2.0",
    "language": "Python",
@@ -329,7 +329,7 @@
    "name": "phonedriver",
    "url": "https://github.com/hridaya423/phonedriver",
    "description": "MCP server and CLI that lets AI agents (Claude Code, Codex, Cursor) see and control Android phones and iPhones. Reads the screen as text. Asks before it pays.",
-   "stars": 498,
+   "stars": 500,
    "updated": "2026-12-18",
    "license": "AGPL-3.0",
    "language": "Rust",
@@ -389,7 +389,7 @@
    "name": "compose_skill",
    "url": "https://github.com/hamen/compose_skill",
    "description": "A strict, evidence-based audit skill for Android Jetpack Compose repositories.",
-   "stars": 381,
+   "stars": 382,
    "updated": "2026-07-15",
    "license": "MIT",
    "language": "Shell",
@@ -403,7 +403,7 @@
    "name": "play-console-cli",
    "url": "https://github.com/tamtom/play-console-cli",
    "description": "Fast CLI for Google Play Console, for developers optimized for your agentic development flows",
-   "stars": 322,
+   "stars": 323,
    "updated": "2026-12-21",
    "license": "MIT",
    "language": "Go",
@@ -426,7 +426,7 @@
    "name": "compose-skill",
    "url": "https://github.com/Meet-Miyani/compose-skill",
    "description": "Compose Skill (Compose Kit): agent skills for Jetpack Compose & Compose Multiplatform. Makes Claude Code, Codex, Cursor, Copilot, Gemini CLI and OpenCode write better Compose: MVI, Koin, Navigation 3, Ktor, Room. Tested…",
-   "stars": 309,
+   "stars": 310,
    "updated": "2026-11-08",
    "license": "MIT",
    "language": "Shell",
@@ -449,8 +449,8 @@
    "name": "asobeast",
    "url": "https://github.com/AsoBeast/asobeast",
    "description": "Open-source ASO tool and keyword rank tracker for the App Store and Google Play. Try asobeast.com free for 7 days or self-host with Docker (AGPL-3.0). Built-in MCP server.",
-   "stars": 279,
-   "updated": "2026-12-21",
+   "stars": 281,
+   "updated": "2026-12-22",
    "license": "AGPL-3.0",
    "language": "TypeScript",
    "topics": [
@@ -515,7 +515,7 @@
    "name": "android-skills",
    "url": "https://github.com/rcosteira79/android-skills",
    "description": "Claude Code skills for Android & KMP development.",
-   "stars": 195,
+   "stars": 196,
    "updated": "2026-11-10",
    "license": "MIT",
    "language": "Shell",
@@ -530,7 +530,7 @@
    "url": "https://github.com/ateymoori/oh-my-android",
    "description": "Free ADB GUI and Android Emulator control panel for macOS. One click for dark mode, font scale, RTL and pseudo-locales, TalkBack, layout bounds, network speed and GPS: no adb commands. Layout Inspector in dp for any app…",
    "stars": 172,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "license": "MIT",
    "language": "Swift",
    "topics": [
@@ -552,7 +552,7 @@
    "name": "prevue",
    "url": "https://github.com/kakao/prevue",
    "description": "Your agent finally sees the Compose UI it builds. Jetpack Compose and Compose Multiplatform Previews in your browser, redrawn a second after every save — no Android Studio, no build.",
-   "stars": 164,
+   "stars": 165,
    "updated": "2026-12-21",
    "license": "Apache-2.0",
    "language": "Kotlin",
@@ -575,8 +575,8 @@
    "name": "scrcpy-mcp",
    "url": "https://github.com/JuanCF/scrcpy-mcp",
    "description": "MCP server for Android device control via ADB and scrcpy — gives AI agents vision and control over Android devices",
-   "stars": 160,
-   "updated": "2026-12-21",
+   "stars": 161,
+   "updated": "2026-12-22",
    "license": "MIT",
    "language": "TypeScript",
    "topics": [
@@ -596,7 +596,7 @@
    "name": "claude-android-ninja",
    "url": "https://github.com/Drjacky/claude-android-ninja",
    "description": "Agent Skill for Android development with Kotlin and Jetpack Compose, covering modular architecture, Navigation3, Gradle conventions, dependency management, and testing best practices.",
-   "stars": 152,
+   "stars": 153,
    "updated": "2026-09-29",
    "license": "Apache-2.0",
    "language": "Kotlin",
@@ -634,7 +634,7 @@
    "url": "https://github.com/GeekyAnts/geeknative",
    "description": "One prompt, three native apps: your coding agent builds SwiftUI, Jetpack Compose and TanStack Start apps from one spec.",
    "stars": 128,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "license": "Apache-2.0",
    "language": "TypeScript",
    "topics": [
@@ -679,7 +679,7 @@
    "name": "jetpack-compose-skills",
    "url": "https://github.com/anhvt52/jetpack-compose-skills",
    "description": "Agent skill for modern Android development with Jetpack Compose — best practices for code generation and review",
-   "stars": 105,
+   "stars": 106,
    "updated": "2026-03-12",
    "license": "MIT",
    "language": "",
@@ -698,26 +698,12 @@
    "first_seen": "2026-12-03"
   },
   {
-   "repo": "mmiani/kotlin-kmp-claude-agent-skills",
-   "name": "kotlin-kmp-claude-agent-skills",
-   "url": "https://github.com/mmiani/kotlin-kmp-claude-agent-skills",
-   "description": "Public AI agent skills for Kotlin Multiplatform projects, grounded in official Android, Kotlin Multiplatform, Compose, navigation, testing, and modularization guidance.",
-   "stars": 99,
-   "updated": "2026-08-15",
-   "license": "NOASSERTION",
-   "language": "JavaScript",
-   "topics": [],
-   "kind": "Skill",
-   "category": "code",
-   "first_seen": "2026-12-03"
-  },
-  {
    "repo": "bizbox-asia/box-adb",
    "name": "box-adb",
    "url": "https://github.com/bizbox-asia/box-adb",
    "description": "ADB rewritten in Rust: Up to 823× Faster. Warm sessions, structured UI tree, direct UTF-8 input, fast screenshots, file transfer, logcat, Wi-Fi pairing, and 30 MCP tools for AI agents. Works with your existing ADB server…",
-   "stars": 90,
-   "updated": "2026-12-21",
+   "stars": 99,
+   "updated": "2026-12-22",
    "license": "Apache-2.0",
    "language": "Rust",
    "topics": [
@@ -732,6 +718,20 @@
    "kind": "MCP server",
    "category": "device",
    "first_seen": "2026-12-20"
+  },
+  {
+   "repo": "mmiani/kotlin-kmp-claude-agent-skills",
+   "name": "kotlin-kmp-claude-agent-skills",
+   "url": "https://github.com/mmiani/kotlin-kmp-claude-agent-skills",
+   "description": "Public AI agent skills for Kotlin Multiplatform projects, grounded in official Android, Kotlin Multiplatform, Compose, navigation, testing, and modularization guidance.",
+   "stars": 99,
+   "updated": "2026-08-15",
+   "license": "NOASSERTION",
+   "language": "JavaScript",
+   "topics": [],
+   "kind": "Skill",
+   "category": "code",
+   "first_seen": "2026-12-03"
   },
   {
    "repo": "felipechaux/kmp-compose-multiplatform-skill",
@@ -811,7 +811,7 @@
    "name": "compose-kotlin-agent-skills",
    "url": "https://github.com/haidrrrry/compose-kotlin-agent-skills",
    "description": "Jetpack Compose & Kotlin AI agent skills for Cursor, Claude Code, Codex, Gemini & 27+ agents. Strict MVI · Kotlin 2.x K2 · Compose 2026 · CI-validated.",
-   "stars": 72,
+   "stars": 73,
    "updated": "2026-07-08",
    "license": "MIT",
    "language": "Markdown",
@@ -827,6 +827,29 @@
    ],
    "kind": "Skill",
    "category": "ui",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "repo": "rnett/gradle-mcp",
+   "name": "gradle-mcp",
+   "url": "https://github.com/rnett/gradle-mcp",
+   "description": "A comprehensive MCP server for Gradle.",
+   "stars": 71,
+   "updated": "2026-12-21",
+   "license": "Apache-2.0",
+   "language": "Kotlin",
+   "topics": [
+    "agent",
+    "agent-skills",
+    "ai",
+    "build",
+    "developer-tools",
+    "gradle",
+    "mcp",
+    "mcp-server"
+   ],
+   "kind": "MCP server",
+   "category": "build",
    "first_seen": "2026-12-03"
   },
   {
@@ -853,35 +876,12 @@
    "first_seen": "2026-12-03"
   },
   {
-   "repo": "rnett/gradle-mcp",
-   "name": "gradle-mcp",
-   "url": "https://github.com/rnett/gradle-mcp",
-   "description": "A comprehensive MCP server for Gradle.",
-   "stars": 70,
-   "updated": "2026-12-21",
-   "license": "Apache-2.0",
-   "language": "Kotlin",
-   "topics": [
-    "agent",
-    "agent-skills",
-    "ai",
-    "build",
-    "developer-tools",
-    "gradle",
-    "mcp",
-    "mcp-server"
-   ],
-   "kind": "MCP server",
-   "category": "build",
-   "first_seen": "2026-12-03"
-  },
-  {
    "repo": "charliesbot/android-design",
    "name": "android-design",
    "url": "https://github.com/charliesbot/android-design",
    "description": "Material 3 Expressive design judgment for Jetpack Compose, as an agent skill",
    "stars": 68,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "license": "",
    "language": "Kotlin",
    "topics": [],
@@ -895,7 +895,7 @@
    "url": "https://github.com/jamesward/javadoccentral",
    "description": "Java/Kotlin/Scala Library Docs: Via Web, API, & MCP",
    "stars": 62,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "license": "Apache-2.0",
    "language": "Scala",
    "topics": [],
@@ -1036,7 +1036,7 @@
    "url": "https://github.com/ag-libs/lathe",
    "description": "Java language server that learns your project from its build: javac-accurate analysis for Maven, Gradle and OpenJDK, in Neovim, VS Code, Emacs, Zed and AI agents (MCP).",
    "stars": 50,
-   "updated": "2026-12-20",
+   "updated": "2026-12-21",
    "license": "Apache-2.0",
    "language": "Java",
    "topics": [
@@ -1081,7 +1081,7 @@
    "url": "https://github.com/webdriverio/mcp",
    "description": "A Model Context Protocol (MCP) server that enables AI assistants to interact with web browsers and mobile applications using WebDriverIO. Automate Chrome browsers, iOS apps, and Android apps—all through a unified interfa…",
    "stars": 47,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "license": "MIT",
    "language": "TypeScript",
    "topics": [
@@ -1140,8 +1140,8 @@
    "name": "tether",
    "url": "https://github.com/ldakhoa/tether",
    "description": "The all-in-one device app for mobile developers and their coding agents: iOS simulators, iPhones, Android and Apple Watch, with an MCP server and CLI.",
-   "stars": 44,
-   "updated": "2026-12-21",
+   "stars": 45,
+   "updated": "2026-12-22",
    "license": "GPL-3.0",
    "language": "Swift",
    "topics": [
@@ -1163,7 +1163,7 @@
    "name": "android-engineering-skills",
    "url": "https://github.com/lennonpetrick/android-engineering-skills",
    "description": "A collection of reusable Android engineering skills designed for AI coding agents and teams. Includes architecture guidelines, implementation patterns, and testing standards for building maintainable, production-ready ap…",
-   "stars": 41,
+   "stars": 42,
    "updated": "2026-12-17",
    "license": "MIT",
    "language": "",
@@ -1178,7 +1178,7 @@
    "url": "https://github.com/austinintelligence/android-use",
    "description": "Give AI agents fast, bounded access to a real Android device or emulator. MCP server and CLI for Claude Code, Codex, Cursor, and more.",
    "stars": 40,
-   "updated": "2026-12-12",
+   "updated": "2026-12-22",
    "license": "MIT",
    "language": "Rust",
    "topics": [
@@ -1219,12 +1219,26 @@
    "first_seen": "2026-12-03"
   },
   {
+   "repo": "amit-nayar/android-adb-skill",
+   "name": "android-adb-skill",
+   "url": "https://github.com/amit-nayar/android-adb-skill",
+   "description": "AI coding agent skills for Android device automation via ADB — screenshots, UI inspection, gestures, app management, and debugging without an MCP server.",
+   "stars": 38,
+   "updated": "2026-11-24",
+   "license": "MIT",
+   "language": "Python",
+   "topics": [],
+   "kind": "Skill",
+   "category": "device",
+   "first_seen": "2026-12-03"
+  },
+  {
    "repo": "arvindand/maven-tools-mcp",
    "name": "maven-tools-mcp",
    "url": "https://github.com/arvindand/maven-tools-mcp",
    "description": "MCP server providing AI assistants with Maven Central dependency intelligence for all JVM build tools (Maven, Gradle, SBT, Mill). Features Context7 integration for documentation support.",
    "stars": 38,
-   "updated": "2026-12-15",
+   "updated": "2026-12-21",
    "license": "MIT",
    "language": "Java",
    "topics": [
@@ -1267,20 +1281,6 @@
    "topics": [],
    "kind": "MCP server",
    "category": "release",
-   "first_seen": "2026-12-03"
-  },
-  {
-   "repo": "amit-nayar/android-adb-skill",
-   "name": "android-adb-skill",
-   "url": "https://github.com/amit-nayar/android-adb-skill",
-   "description": "AI coding agent skills for Android device automation via ADB — screenshots, UI inspection, gestures, app management, and debugging without an MCP server.",
-   "stars": 37,
-   "updated": "2026-11-24",
-   "license": "MIT",
-   "language": "Python",
-   "topics": [],
-   "kind": "Skill",
-   "category": "device",
    "first_seen": "2026-12-03"
   },
   {
@@ -1329,7 +1329,7 @@
    "name": "adb-mcp",
    "url": "https://github.com/iksnerd/adb-mcp",
    "description": "MCP server for Android — drive emulators and real devices over adb from Claude Code, Cursor, or VS Code. 73 tools: screenshots, UI hierarchy, tap/swipe/type, logcat, device locks, Gradle builds and tests. The Android cou…",
-   "stars": 29,
+   "stars": 31,
    "updated": "2026-12-15",
    "license": "MIT",
    "language": "Go",
@@ -1551,7 +1551,7 @@
    "name": "material-3-expressive-skill",
    "url": "https://github.com/dinoy-raj/material-3-expressive-skill",
    "description": "Material 3 Expressive design system and AI skill: design tokens, 25 React components, a Jetpack Compose theme and a SKILL.md that teaches Claude and other AI tools to design expressive Android and web apps.",
-   "stars": 20,
+   "stars": 21,
    "updated": "2026-11-16",
    "license": "NOASSERTION",
    "language": "CSS",
@@ -1591,6 +1591,29 @@
    "kind": "Skill",
    "category": "code",
    "first_seen": "2026-12-03"
+  },
+  {
+   "repo": "L1ch404/jolink-runtime",
+   "name": "jolink-runtime",
+   "url": "https://github.com/L1ch404/jolink-runtime",
+   "description": "A Java MCP server for AI coding agents. Run and debug Spring Boot applications, incrementally compile Maven and Gradle projects, and rerun JUnit tests faster — without an IDE.",
+   "stars": 19,
+   "updated": "2026-12-21",
+   "license": "MIT",
+   "language": "Python",
+   "topics": [
+    "ai-agents",
+    "coding-agent",
+    "coding-agents",
+    "debugger",
+    "gradle",
+    "hotswap",
+    "incremental-compilation",
+    "java"
+   ],
+   "kind": "MCP server",
+   "category": "build",
+   "first_seen": "2026-12-22"
   },
   {
    "repo": "anonfaded/FadCat",
@@ -1690,6 +1713,29 @@
    "first_seen": "2026-12-03"
   },
   {
+   "repo": "TalissonVitorino/kmp-ios-skills",
+   "name": "kmp-ios-skills",
+   "url": "https://github.com/TalissonVitorino/kmp-ios-skills",
+   "description": "105 agent skills for Kotlin Multiplatform and iOS development — install with npx skills add TalissonVitorino/kmp-ios-skills",
+   "stars": 17,
+   "updated": "2026-12-01",
+   "license": "MIT",
+   "language": "Python",
+   "topics": [
+    "agent-skills",
+    "android",
+    "claude-code",
+    "compose-multiplatform",
+    "ios",
+    "kmp",
+    "kotlin-multiplatform",
+    "skills"
+   ],
+   "kind": "Skill",
+   "category": "code",
+   "first_seen": "2026-12-03"
+  },
+  {
    "repo": "krutikJain/android-agent-skills",
    "name": "android-agent-skills",
    "url": "https://github.com/krutikJain/android-agent-skills",
@@ -1756,29 +1802,6 @@
    ],
    "kind": "MCP server",
    "category": "device",
-   "first_seen": "2026-12-03"
-  },
-  {
-   "repo": "TalissonVitorino/kmp-ios-skills",
-   "name": "kmp-ios-skills",
-   "url": "https://github.com/TalissonVitorino/kmp-ios-skills",
-   "description": "105 agent skills for Kotlin Multiplatform and iOS development — install with npx skills add TalissonVitorino/kmp-ios-skills",
-   "stars": 16,
-   "updated": "2026-12-01",
-   "license": "MIT",
-   "language": "Python",
-   "topics": [
-    "agent-skills",
-    "android",
-    "claude-code",
-    "compose-multiplatform",
-    "ios",
-    "kmp",
-    "kotlin-multiplatform",
-    "skills"
-   ],
-   "kind": "Skill",
-   "category": "code",
    "first_seen": "2026-12-03"
   },
   {
@@ -1856,7 +1879,7 @@
    "url": "https://github.com/dmadan86/waves",
    "description": "Open-source bill splitter and family money app, on the App Store (iPhone + Apple Watch), Google Play (Android + Wear OS) and the web. Split with friends and groups, run family and small-business expenses, add by voice or…",
    "stars": 14,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "license": "AGPL-3.0",
    "language": "TypeScript",
    "topics": [
@@ -1931,6 +1954,27 @@
    "first_seen": "2026-12-03"
   },
   {
+   "repo": "acgfbr/realcloud-android",
+   "name": "realcloud-android",
+   "url": "https://github.com/acgfbr/realcloud-android",
+   "description": "Let Claude Code use your real Android phone: local MCP server over adb. Open-source core of the Real Cloud Android runtime.",
+   "stars": 13,
+   "updated": "2026-12-19",
+   "license": "Apache-2.0",
+   "language": "Go",
+   "topics": [
+    "adb",
+    "android",
+    "claude-code",
+    "mcp",
+    "mobile-automation",
+    "model-context-protocol"
+   ],
+   "kind": "MCP server",
+   "category": "device",
+   "first_seen": "2026-12-11"
+  },
+  {
    "repo": "youichi-uda/droidpilot",
    "name": "droidpilot",
    "url": "https://github.com/youichi-uda/droidpilot",
@@ -1952,27 +1996,6 @@
    "kind": "MCP server",
    "category": "device",
    "first_seen": "2026-12-03"
-  },
-  {
-   "repo": "acgfbr/realcloud-android",
-   "name": "realcloud-android",
-   "url": "https://github.com/acgfbr/realcloud-android",
-   "description": "Let Claude Code use your real Android phone: local MCP server over adb. Open-source core of the Real Cloud Android runtime.",
-   "stars": 12,
-   "updated": "2026-12-19",
-   "license": "Apache-2.0",
-   "language": "Go",
-   "topics": [
-    "adb",
-    "android",
-    "claude-code",
-    "mcp",
-    "mobile-automation",
-    "model-context-protocol"
-   ],
-   "kind": "MCP server",
-   "category": "device",
-   "first_seen": "2026-12-11"
   },
   {
    "repo": "adityamparikh/maven-to-gradle",
@@ -2075,7 +2098,7 @@
    "url": "https://github.com/OrellBuehler/play-console-mcp",
    "description": "MCP server for the Google Play Console — lets AI agents read and reply to reviews, cut and promote releases, steer staged rollouts, and check crash and ANR vitals over the official APIs",
    "stars": 11,
-   "updated": "2026-12-17",
+   "updated": "2026-12-21",
    "license": "MIT",
    "language": "Rust",
    "topics": [
@@ -2201,23 +2224,23 @@
    "first_seen": "2026-12-03"
   },
   {
-   "repo": "wrsilva/reis-mobile",
-   "name": "reis-mobile",
-   "url": "https://github.com/wrsilva/reis-mobile",
-   "description": "AI agents and skills for mobile development: Flutter, Kotlin Multiplatform, Android, iOS and React Native. Plugin for Claude Code and Codex.",
+   "repo": "tahacan3/claude-android-skill",
+   "name": "claude-android-skill",
+   "url": "https://github.com/tahacan3/claude-android-skill",
+   "description": "Claude Code skill for building, testing and shipping native Android apps with Kotlin and Jetpack Compose",
    "stars": 8,
-   "updated": "2026-11-17",
+   "updated": "2026-12-11",
    "license": "MIT",
-   "language": "JavaScript",
+   "language": "Python",
    "topics": [
-    "ai-agent",
-    "ai-agents",
+    "agent-skills",
     "android",
-    "android-app",
-    "android-library",
-    "flutter",
-    "flutter-app",
-    "ia"
+    "android-development",
+    "claude-code",
+    "claude-code-plugin",
+    "claude-skills",
+    "jetpack-compose",
+    "kotlin"
    ],
    "kind": "Plugin",
    "category": "code",
@@ -2326,29 +2349,6 @@
    "first_seen": "2026-12-03"
   },
   {
-   "repo": "tahacan3/claude-android-skill",
-   "name": "claude-android-skill",
-   "url": "https://github.com/tahacan3/claude-android-skill",
-   "description": "Claude Code skill for building, testing and shipping native Android apps with Kotlin and Jetpack Compose",
-   "stars": 7,
-   "updated": "2026-12-11",
-   "license": "MIT",
-   "language": "Python",
-   "topics": [
-    "agent-skills",
-    "android",
-    "android-development",
-    "claude-code",
-    "claude-code-plugin",
-    "claude-skills",
-    "jetpack-compose",
-    "kotlin"
-   ],
-   "kind": "Plugin",
-   "category": "code",
-   "first_seen": "2026-12-03"
-  },
-  {
    "repo": "wh173d3v11/kotlin-compose-multiplatform-skill",
    "name": "kotlin-compose-multiplatform-skill",
    "url": "https://github.com/wh173d3v11/kotlin-compose-multiplatform-skill",
@@ -2359,6 +2359,29 @@
    "language": "",
    "topics": [],
    "kind": "Skill",
+   "category": "code",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "repo": "wrsilva/reis-mobile",
+   "name": "reis-mobile",
+   "url": "https://github.com/wrsilva/reis-mobile",
+   "description": "AI agents and skills for mobile development: Flutter, Kotlin Multiplatform, Android, iOS and React Native. Plugin for Claude Code and Codex.",
+   "stars": 7,
+   "updated": "2026-11-17",
+   "license": "MIT",
+   "language": "JavaScript",
+   "topics": [
+    "ai-agent",
+    "ai-agents",
+    "android",
+    "android-app",
+    "android-library",
+    "flutter",
+    "flutter-app",
+    "ia"
+   ],
+   "kind": "Plugin",
    "category": "code",
    "first_seen": "2026-12-03"
   },
@@ -3113,6 +3136,29 @@
    "first_seen": "2026-12-03"
   },
   {
+   "repo": "KAppMaker/KAppMaker-CLI",
+   "name": "KAppMaker-CLI",
+   "url": "https://github.com/KAppMaker/KAppMaker-CLI",
+   "description": "The kappmaker CLI and MCP server: set up Firebase, App Store Connect, Google Play, signing, Adapty and RevenueCat subscriptions, AI logos and store screenshots, and install App Army on your own server from your AI. kappm…",
+   "stars": 4,
+   "updated": "2026-11-28",
+   "license": "MIT",
+   "language": "TypeScript",
+   "topics": [
+    "adapty",
+    "ai",
+    "ai-screenshot-generation",
+    "android",
+    "app-store-connect",
+    "automation",
+    "claude-code",
+    "claude-skills"
+   ],
+   "kind": "MCP server",
+   "category": "release",
+   "first_seen": "2026-12-03"
+  },
+  {
    "repo": "MALPV/kmp-skills-plugin",
    "name": "kmp-skills-plugin",
    "url": "https://github.com/MALPV/kmp-skills-plugin",
@@ -3300,6 +3346,29 @@
    "first_seen": "2026-12-03"
   },
   {
+   "repo": "homielab/homielab-mcp",
+   "name": "homielab-mcp",
+   "url": "https://github.com/homielab/homielab-mcp",
+   "description": "HomieLab MCP collection: MCP servers in Go for AdSense, AdMob, Search Console, Google Play, App Store Connect, Blogger, Chrome Web Store, Firefox Add-ons and Gemini",
+   "stars": 3,
+   "updated": "2026-11-27",
+   "license": "MIT",
+   "language": "Go",
+   "topics": [
+    "admob",
+    "adsense",
+    "app-store-connect",
+    "blogger",
+    "chrome-web-store",
+    "claude",
+    "claude-code",
+    "firefox-addons"
+   ],
+   "kind": "MCP server",
+   "category": "release",
+   "first_seen": "2026-12-22"
+  },
+  {
    "repo": "hram/android-ui-renderer-mcp",
    "name": "android-ui-renderer-mcp",
    "url": "https://github.com/hram/android-ui-renderer-mcp",
@@ -3320,29 +3389,6 @@
    ],
    "kind": "MCP server",
    "category": "ui",
-   "first_seen": "2026-12-03"
-  },
-  {
-   "repo": "KAppMaker/KAppMaker-CLI",
-   "name": "KAppMaker-CLI",
-   "url": "https://github.com/KAppMaker/KAppMaker-CLI",
-   "description": "The kappmaker CLI and MCP server: set up Firebase, App Store Connect, Google Play, signing, Adapty and RevenueCat subscriptions, AI logos and store screenshots, and install App Army on your own server from your AI. kappm…",
-   "stars": 3,
-   "updated": "2026-11-28",
-   "license": "MIT",
-   "language": "TypeScript",
-   "topics": [
-    "adapty",
-    "ai",
-    "ai-screenshot-generation",
-    "android",
-    "app-store-connect",
-    "automation",
-    "claude-code",
-    "claude-skills"
-   ],
-   "kind": "MCP server",
-   "category": "release",
    "first_seen": "2026-12-03"
   },
   {
@@ -3564,7 +3610,7 @@
    "url": "https://github.com/SLBYaYa/DeviceLoomAI",
    "description": "macOS workbench for debugging iOS simulators, Android emulators, and Android devices. Preview devices live, capture HTTP/HTTPS traffic, inspect SQLite databases, and automate tests. AI agents can control multiple devices…",
    "stars": 3,
-   "updated": "2026-12-21",
+   "updated": "2026-12-22",
    "license": "",
    "language": "Swift",
    "topics": [],
